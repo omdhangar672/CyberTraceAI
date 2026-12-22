@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | CyberTrace AI{% endblock %}
+
+{% block content %}
+
+<section class="welcome">
+
+    <h1>CyberTrace AI</h1>
+
+    <h2>Digital Forensics & Cyber Investigation</h2>
+
+    <p>
+        Investigate cyber incidents, analyse digital evidence
+        and reconstruct potential cyberattacks.
+    </p>
+
+    <br>
+
+    <a href="{{ url_for('register') }}" class="btn">
+        Get Started
+    </a>
+
+    <a href="{{ url_for('login') }}" class="btn secondary">
+        Login
+    </a>
+
+</section>
+
+{% endblock %}

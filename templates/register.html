@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register | CyberTrace AI{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1>Create Investigator Account</h1>
+
+    <p>Register to manage cybersecurity investigations.</p>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Username</label>
+
+        <input type="text"
+               name="username"
+               minlength="3"
+               maxlength="50"
+               autocomplete="username"
+               required>
+
+        <label>Email Address</label>
+
+        <input type="email"
+               name="email"
+               maxlength="120"
+               autocomplete="email"
+               required>
+
+        <label>Password</label>
+
+        <input type="password"
+               name="password"
+               minlength="12"
+               autocomplete="new-password"
+               required>
+
+        <label>Confirm Password</label>
+
+        <input type="password"
+               name="confirm_password"
+               minlength="12"
+               autocomplete="new-password"
+               required>
+
+        <button type="submit" class="btn">
+            Register
+        </button>
+
+    </form>
+
+    <p>
+        Already registered?
+        <a href="{{ url_for('login') }}">Login here</a>
+    </p>
+
+</div>
+
+{% endblock %}

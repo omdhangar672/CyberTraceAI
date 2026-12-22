@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+
+{% block title %}New Case | CyberTrace AI{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1>Create Investigation</h1>
+
+    <p>Enter details about the security incident.</p>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Investigation Title</label>
+
+        <input type="text"
+               name="title"
+               maxlength="150"
+               placeholder="Example: Suspicious Network Activity"
+               required>
+
+        <label>Incident Description</label>
+
+        <textarea name="description"
+                  rows="6"
+                  placeholder="Describe the suspicious activity..."
+                  required></textarea>
+
+        <label>Severity</label>
+
+        <select name="severity" required>
+
+            <option value="Low">Low</option>
+
+            <option value="Medium" selected>Medium</option>
+
+            <option value="High">High</option>
+
+            <option value="Critical">Critical</option>
+
+        </select>
+
+        <button type="submit" class="btn">
+            Create Investigation
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

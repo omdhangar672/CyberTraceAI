@@ -1,0 +1,119 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CyberTrace AI{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+
+    <div>
+        <h1>Security Dashboard</h1>
+        <p>Welcome, {{ current_user.username }}!</p>
+    </div>
+
+    <a href="{{ url_for('new_case') }}" class="btn">
+        + New Investigation
+    </a>
+
+</header>
+
+<section class="cards">
+
+    <div class="card">
+        <h3>Total Cases</h3>
+        <h2>{{ total_cases }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Open Cases</h3>
+        <h2>{{ open_cases }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>In Progress</h3>
+        <h2>{{ progress_cases }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Closed Cases</h3>
+        <h2>{{ closed_cases }}</h2>
+    </div>
+
+</section>
+
+<section class="activity">
+
+    <h2>Recent Investigations</h2>
+
+    {% if recent_cases %}
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Case ID</th>
+                    <th>Title</th>
+                    <th>Severity</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for case in recent_cases %}
+
+                <tr>
+
+                    <td>{{ case.case_ref }}</td>
+
+                    <td>{{ case.title }}</td>
+
+                    <td>
+                        <span class="severity {{ case.severity|lower }}">
+                            {{ case.severity }}
+                        </span>
+                    </td>
+
+                    <td>{{ case.status }}</td>
+
+                    <td>
+                        <a href="{{ url_for('case_detail', case_id=case.id) }}">
+                            View
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+
+        <h3>No investigations yet</h3>
+
+        <p>Create your first investigation to get started.</p>
+
+        <br>
+
+        <a href="{{ url_for('new_case') }}" class="btn">
+            Create First Case
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

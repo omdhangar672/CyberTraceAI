@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+{% block title %}Case Details | CyberTrace AI{% endblock %}
+
+{% block content %}
+
+<div class="activity">
+
+    <h1>Investigation Details</h1>
+
+    <br>
+
+    <p><strong>Case Reference:</strong> {{ case.case_ref }}</p>
+
+    <p><strong>Title:</strong> {{ case.title }}</p>
+
+    <p><strong>Description:</strong></p>
+
+    <p class="description">
+        {{ case.description }}
+    </p>
+
+    <p>
+        <strong>Severity:</strong>
+        <span class="severity {{ case.severity|lower }}">
+            {{ case.severity }}
+        </span>
+    </p>
+
+    <p><strong>Current Status:</strong> {{ case.status }}</p>
+
+    <p>
+        <strong>Created:</strong>
+        {{ case.created_at.strftime('%d-%m-%Y %H:%M UTC') }}
+    </p>
+
+    <hr>
+
+    <h2>Update Investigation Status</h2>
+
+    <form method="POST"
+          action="{{ url_for('update_case_status', case_id=case.id) }}">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <select name="status">
+
+            <option value="Open"
+                {% if case.status == "Open" %}selected{% endif %}>
+                Open
+            </option>
+
+            <option value="In Progress"
+                {% if case.status == "In Progress" %}selected{% endif %}>
+                In Progress
+            </option>
+
+            <option value="Closed"
+                {% if case.status == "Closed" %}selected{% endif %}>
+                Closed
+            </option>
+
+        </select>
+
+        <button type="submit" class="btn">
+            Update Status
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}
